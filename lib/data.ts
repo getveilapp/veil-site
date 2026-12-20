@@ -1,4 +1,13 @@
-// Facts below mirror the ScreenGuard engine (regex_detector.py, ner.py, classifier.py, README results).
+// Facts below mirror the Veil repo (app/regex_detector.py, ner.py, classifier.py, README.md, CHANGELOG.md).
+
+export const VERSION = "0.3.0"; // keep in sync with app/version.py
+export const REPO = "https://github.com/kumarshaswat/veil";
+export const RELEASES = `${REPO}/releases/latest`;
+export const ISSUES = `${REPO}/issues`;
+export const CONTRIBUTING = `${REPO}/blob/main/CONTRIBUTING.md`;
+export const SECURITY_POLICY = `${REPO}/blob/main/SECURITY.md`;
+export const REPORT_VULN = `${REPO}/security/advisories/new`;
+export const LICENSE = `${REPO}/blob/main/LICENSE`;
 
 export type Detector = { name: string; group: Group; example: string };
 export type Group = "Secrets" | "Financial" | "Identity" | "Contact" | "Network";
@@ -62,39 +71,55 @@ export const faqs = [
   },
   {
     q: "What if it misses something?",
-    a: "Drag on empty space in the editor to add your own box. Pro adds custom rules so your team's internal formats are caught every time.",
+    a: "Drag on empty space in the editor to add your own box. Then open an issue with fake example text so a detector can be added for everyone.",
+  },
+  {
+    q: "Is Veil really free?",
+    a: "Yes. Veil is open source under the MIT license. There are no accounts and no telemetry, and you can read every line of the code on GitHub.",
+  },
+  {
+    q: "Why does my computer warn me when I open it?",
+    a: "The builds aren't code-signed yet. On macOS, open System Settings → Privacy & Security and click Open Anyway. On Windows, click More info → Run anyway in SmartScreen. Every release lists SHA-256 checksums.",
   },
 ];
 
-export type RoadmapItem = { title: string; body: string; status: "Shipped" | "In progress" | "Planned" | "Exploring" };
+export type RoadmapItem = { title: string; body: string; status: "Shipped" | "Planned" | "Exploring" };
 
 export const roadmap: RoadmapItem[] = [
   { title: "Menu bar & tray app", body: "Watches the screenshot shortcut and checks every capture automatically.", status: "Shipped" },
   { title: "Three-layer detection", body: "Regex, two-model NER consensus and an ML line classifier, merged into one result.", status: "Shipped" },
   { title: "Box editor", body: "Click to cycle visible → blur → blackout, drag to move, draw your own.", status: "Shipped" },
-  { title: "One-click installers", body: "A .dmg for macOS and an installer for Windows, OCR bundled, no terminal needed.", status: "Shipped" },
+  { title: "Downloadable apps", body: "A .dmg for Apple silicon Macs and an installer for Windows, with OCR and models bundled.", status: "Shipped" },
+  { title: "--scan for scripts and CI", body: "Scan an image from the command line. JSON output, exit 0 when clean and 1 when something is found.", status: "Shipped" },
+  { title: "Real-screenshot benchmark", body: "A larger set of real app screenshots filled with fake data, with a locked test split.", status: "Planned" },
+  { title: "More secret formats", body: "A gitleaks-style rule set for many more provider keys, plus international phone numbers and webhook URLs.", status: "Planned" },
+  { title: "OCR improvements", body: "Better text reading on small, dense and low-contrast screenshots.", status: "Planned" },
   { title: "Code signing", body: "Notarized macOS builds and signed Windows installers, so there is no first-launch warning.", status: "Planned" },
-  { title: "Custom rules", body: "Teach Veil your internal ID formats, project codenames and customer names.", status: "In progress" },
-  { title: "Redaction history", body: "A local, encrypted timeline of what was hidden and when, with no image content kept.", status: "Planned" },
-  { title: "Auto-redact mode", body: "Skip the editor for high-confidence secrets and copy a clean image straight to the clipboard.", status: "Planned" },
-  { title: "Team policies", body: "Admins push detector sets and rules to every seat. Enforce blackout-only for secrets.", status: "Planned" },
-  { title: "Browser extension", body: "Catch secrets in screenshots pasted into Slack, Linear, Jira and GitHub on the web.", status: "Planned" },
-  { title: "Linux support", body: "Native tray app for GNOME and KDE on Wayland and X11.", status: "Planned" },
-  { title: "Live screen-share shield", body: "Mask secrets in real time while you present on Zoom, Meet or Teams.", status: "Exploring" },
-  { title: "MDM & SSO", body: "Deploy with Jamf or Intune. SAML SSO and SCIM for Teams.", status: "Exploring" },
-  { title: "Audit log export", body: "Counts-only compliance reports (SOC 2, HIPAA, PCI) without any captured content.", status: "Exploring" },
+  { title: "Intel Mac builds", body: "A download for Macs without Apple silicon.", status: "Planned" },
+  { title: "Custom rules and word lists", body: "Teach Veil your own ID formats, codenames and customer names.", status: "Exploring" },
+  { title: "Linux support", body: "A tray app for Linux desktops.", status: "Exploring" },
+  { title: "Browser extension", body: "Check screenshots pasted into web apps, still entirely on-device.", status: "Exploring" },
 ];
 
 export const changelog = [
   {
-    version: "0.3",
-    date: "Dec 1, 2026",
-    title: "Setup guide & polish",
-    items: ["Step-by-step install for macOS and Windows", "Clipboard checks from the tray menu", "Clearer onboarding for Input Monitoring permission"],
+    version: "0.3.0",
+    title: "Open source, downloadable apps",
+    items: [
+      "Open-sourced as Veil (formerly ScreenGuard), MIT license",
+      "Downloadable apps: macOS .dmg (Apple silicon) and Windows installer, OCR and models bundled",
+      "New Veil look: site colors, Geist font, logo tray icon",
+      "--scan for scripts and CI: JSON output, exit 0 clean / 1 found / 2 error",
+      "IP addresses are caught when OCR reads a 0 as O or @",
+      "Step-by-step setup guide for macOS and Windows",
+      "First-run onboarding: permissions, pick or record your screenshot shortcut, a live practice screenshot, and a tour of what Veil catches",
+      "Menu bar popover on left-click (status, stats, quick actions); right-click for the menu; new Settings window",
+      "Veil listens only for the shortcuts you choose (e.g. ⇧⌘S from a screenshot app)",
+      "Emails are caught when OCR adds a space before the domain ending",
+    ],
   },
   {
-    version: "0.2",
-    date: "Dec 1, 2026",
+    version: "0.2.0",
     title: "The desktop app",
     items: [
       "Menu bar and tray app that watches the screenshot shortcut",
@@ -104,46 +129,13 @@ export const changelog = [
     ],
   },
   {
-    version: "0.1",
-    date: "Dec 1, 2026",
+    version: "0.1.0",
     title: "Detection engine",
     items: [
       "On-device OCR with dark-theme inversion and smart upscaling",
       "Regex detectors for 30+ secret and PII types, Luhn-checked cards",
       "Two-model NER consensus for names, orgs and places",
       "ML line classifier plus Shannon-entropy check for random tokens",
-      "F1 1.00 on dev and held-out synthetic sets",
     ],
-  },
-];
-
-export const plans = [
-  {
-    name: "Personal",
-    monthly: 0,
-    yearly: 0,
-    blurb: "Everything you need to stop leaking secrets in screenshots.",
-    cta: "Download free",
-    href: "/download",
-    features: ["Unlimited screenshots", "All 30+ built-in detectors", "Box editor with blackout", "100% on-device", "macOS & Windows"],
-  },
-  {
-    name: "Pro",
-    monthly: 8,
-    yearly: 6,
-    blurb: "For engineers and support staff who share screens all day.",
-    cta: "Join the Pro waitlist",
-    href: "/#waitlist",
-    featured: true,
-    features: ["Everything in Personal", "Custom rules & word lists", "Auto-redact mode", "Encrypted local history", "Priority detector updates"],
-  },
-  {
-    name: "Teams",
-    monthly: 14,
-    yearly: 11,
-    blurb: "Org-wide policies without ever seeing anyone's screen.",
-    cta: "Talk to us",
-    href: "mailto:hello@veil.app",
-    features: ["Everything in Pro", "Central policy sync", "Admin console", "SSO / SAML & SCIM", "Counts-only audit export"],
   },
 ];

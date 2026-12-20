@@ -14,8 +14,7 @@ type Props = {
   className?: string;
 };
 
-// No installers are published yet, so both go to the /download page.
-// Swap href for the .dmg / .exe URLs (and add a `download` attribute) once they exist.
+// Both go to /download, which links to the latest GitHub release and explains the unsigned-build steps.
 const DEFAULTS: Record<
   Platform,
   { label: string; href: string; color: string }

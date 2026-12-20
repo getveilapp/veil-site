@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Container, Logo } from "./ui";
 import { KineticText } from "./magicui/kinetic-text";
+import { CONTRIBUTING, ISSUES, LICENSE, REPO, REPORT_VULN } from "@/lib/data";
 
 const cols = [
-  { title: "Product", links: [["Features", "/#features"], ["Detectors", "/#detectors"], ["Pricing", "/pricing"], ["Download", "/download"]] },
-  { title: "Trust", links: [["Security", "/security"], ["How it works", "/#how"], ["FAQ", "/#faq"]] },
-  { title: "Company", links: [["Roadmap", "/roadmap"], ["Changelog", "/changelog"], ["Contact", "mailto:hello@veil.app"]] },
+  { title: "Product", links: [["Features", "/#features"], ["Detectors", "/#detectors"], ["Download", "/download"], ["Changelog", "/changelog"]] },
+  { title: "Open source", links: [["GitHub", REPO], ["Contributing", CONTRIBUTING], ["Issues", ISSUES], ["Roadmap", "/roadmap"]] },
+  { title: "Trust", links: [["Security", "/security"], ["Report a vulnerability", REPORT_VULN], ["How it works", "/#how"], ["FAQ", "/#faq"]] },
 ];
 
 export function Footer() {
@@ -37,7 +38,10 @@ export function Footer() {
         <KineticText as="p" text="veil" className="-mb-[0.12em] justify-center text-[clamp(6rem,30vw,22rem)] leading-none tracking-[-0.06em] text-fg/90" />
       </Container>
       <Container className="flex flex-col justify-between gap-2 border-t border-line py-6 text-xs text-muted sm:flex-row">
-        <p>© 2026 Veil. Built on the ScreenGuard engine.</p>
+        <p>
+          © 2026 Veil contributors · <a href={LICENSE} className="transition hover:text-fg">MIT License</a> ·{" "}
+          <a href={REPO} className="transition hover:text-fg">Source on GitHub</a>
+        </p>
         <p className="font-mono">0 bytes of your screenshots sent · ever</p>
       </Container>
     </footer>

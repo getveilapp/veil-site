@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { CloudOff, FileX2, KeyRound, ShieldCheck, TriangleAlert, Eye } from "lucide-react";
-import { Container, PageHero } from "@/components/ui";
+import { Button, Container, PageHero } from "@/components/ui";
+import { REPO, REPORT_VULN, SECURITY_POLICY } from "@/lib/data";
 import { Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = { title: "Security", description: "How Veil protects your screenshots: on-device processing, memory-only originals, blackout by default." };
 
 const guarantees = [
-  { icon: CloudOff, t: "No network during analysis", d: "OCR, NER and the classifier are local models. Veil makes no API calls with your screenshot or its text." },
+  { icon: CloudOff, t: "No network, no telemetry", d: "OCR, NER and the classifier are local models. Veil makes no API calls with your screenshot or its text, and there are no accounts or telemetry." },
   { icon: FileX2, t: "Originals live in memory only", d: "The unredacted screenshot is never written to disk. OCR is fed through stdin, so there are no temp files." },
   { icon: KeyRound, t: "Blackout is the default", d: "Every finding starts as a solid black box. Opaque fill is the only redaction that can't be reversed." },
   { icon: Eye, t: "You stay in control", d: "Nothing is silently changed. You see every box before anything reaches your clipboard, and Esc keeps the original." },
@@ -17,7 +18,7 @@ const threats = [
   ["Cloud redaction services seeing your data", "Eliminated", "Nothing leaves the device"],
   ["Deblurring and depixelation attacks", "Mitigated", "Blackout default; blur flagged as not secure"],
   ["Partial-token leaks at box edges", "Mitigated", "Boxes snap to measured word pixels; whole-token expansion"],
-  ["Novel or internal secret formats", "Partial", "Entropy + ML classifier today; custom rules coming in Pro"],
+  ["Novel or internal secret formats", "Partial", "Entropy + ML classifier today; report missed formats as an issue"],
   ["Malware already on the device", "Out of scope", "Veil isn't an endpoint security product"],
 ];
 
@@ -71,6 +72,24 @@ export default function Security() {
             recovered by matching it against rendered candidates, especially short, fixed-format values like card numbers.
             Use blackout for anything that matters.
           </p>
+        </div>
+
+        <div className="mt-24 grid gap-8 rounded-xl border border-line bg-card p-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Found a security problem?</h2>
+            <p className="mt-3 text-muted">
+              Please don&apos;t open a public issue. Report it privately through GitHub. In scope: any way a screenshot,
+              its text or a finding could leave the machine or reach disk unredacted, redactions that leave a secret
+              recoverable, and code execution through a crafted image.
+            </p>
+            <p className="mt-3 text-sm text-muted">
+              Every line is open for review in the <a href={REPO} className="text-accent hover:underline">repository</a>.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Button href={REPORT_VULN}>Report privately</Button>
+            <Button href={SECURITY_POLICY} variant="ghost">Security policy</Button>
+          </div>
         </div>
       </Container>
     </>

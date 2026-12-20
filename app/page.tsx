@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Bug,
   Camera,
   Cpu,
   EyeOff,
@@ -9,20 +10,22 @@ import {
   MoonStar,
   ScanText,
   Share2,
+  ShieldAlert,
   Sparkles,
+  Star,
+  Terminal,
   Wand2,
 } from "lucide-react";
 import { HeroDemo } from "@/components/hero-demo";
 import { Detectors } from "@/components/detectors";
 import { EditorDemo } from "@/components/editor-demo";
-import { Waitlist } from "@/components/waitlist";
 import { Reveal } from "@/components/reveal";
 import { HeroMorph } from "@/components/hero-morph";
 import { PixelDownloadButton } from "@/components/pixel-download-button";
-import { Button, Container, SectionHeading, Sky } from "@/components/ui";
+import { Button, Container, GitHubIcon, SectionHeading, Sky } from "@/components/ui";
 import { KineticText } from "@/components/magicui/kinetic-text";
 import { GlyphMatrix } from "@/components/magicui/glyph-matrix";
-import { faqs } from "@/lib/data";
+import { CONTRIBUTING, ISSUES, REPO, REPORT_VULN, SECURITY_POLICY, VERSION, faqs } from "@/lib/data";
 
 const apps = [
   "Slack",
@@ -47,14 +50,14 @@ export default function Home() {
         <Container className="relative grid min-h-svh items-center gap-16 pb-20 pt-28 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <a
-              href="/roadmap"
+              href="/changelog"
               style={on(0)}
               className="flicker-in inline-flex items-center gap-2 rounded-md border border-white/20 bg-black/25 py-1 pl-1 pr-3 text-xs text-[#f3f1fb]/80 backdrop-blur transition hover:text-[#f3f1fb]"
             >
               <span className="rounded bg-accent-bright px-2 py-0.5 font-medium text-accent-fg">
-                New
+                v{VERSION}
               </span>
-              Custom rules & auto-redact are coming to Pro{" "}
+              Veil is now open source under MIT{" "}
               <ArrowRight className="size-3" />
             </a>
             <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
@@ -89,7 +92,7 @@ export default function Home() {
               style={on(0.48)}
               className="flicker-in mt-5 font-mono text-xs text-[#f3f1fb]/65"
             >
-              Free · No account · 0 bytes uploaded
+              Free and open source · MIT · No account · 0 bytes uploaded
             </p>
           </div>
           <div className="flicker-in" style={on(0.3)}>
@@ -185,7 +188,7 @@ export default function Home() {
               <Feature
                 icon={Cpu}
                 title="100% on-device"
-                body="OCR, NER and classification run locally. No cloud APIs, no telemetry on content, and it works offline."
+                body="OCR, NER and classification run locally. No cloud APIs, no accounts, no telemetry, and it works offline."
               />
             </Reveal>
             <Reveal className="md:col-span-2">
@@ -294,8 +297,8 @@ export default function Home() {
       <section className="border-t border-line">
         <Container className="grid divide-line py-20 sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
           {[
-            ["1.00", "F1 on held-out set"],
-            ["0%", "false-positive rate on clean shots"],
+            ["1.00", "F1 on the synthetic held-out set"],
+            ["0%", "false positives on the synthetic sets"],
             ["~0.2s", "to scan a typical capture"],
             ["0", "bytes sent to any server"],
           ].map(([n, l]) => (
@@ -307,8 +310,9 @@ export default function Home() {
         </Container>
         <Container>
           <p className="pb-10 text-center text-xs text-muted">
-            Measured on synthetic dev and held-out screenshot sets (macOS,
-            Tesseract 5.5). Full-window Retina captures take 2–3 s.
+            Measured on small synthetic dev and held-out sets the rules were
+            tuned on, so treat them as a smoke test, not a real-world score.
+            Full-window Retina captures take 2–3 s.
           </p>
         </Container>
       </section>
@@ -343,6 +347,61 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* OPEN SOURCE */}
+      <section id="open-source" className="scroll-mt-20 border-t border-line py-28">
+        <Container>
+          <SectionHeading
+            title="Open source, top to bottom."
+            sub="Veil is MIT licensed. Read the code, build it yourself, and help it catch more."
+          />
+          <div className="mt-16 grid gap-4 md:grid-cols-3">
+            <Reveal>
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
+                <Terminal className="size-5 text-accent" />
+                <h3 className="mt-6 text-xl font-medium">Build from source</h3>
+                <p className="mt-2 text-muted">
+                  Python 3.12 and Tesseract are all you need. The setup takes a few minutes.
+                </p>
+                <pre className="mt-6 whitespace-pre-wrap break-all rounded-lg bg-black px-4 py-3 font-mono text-xs leading-relaxed text-[#e4e2f3]">
+                  <code>{`git clone ${REPO}.git\ncd veil/app\npython app.py`}</code>
+                </pre>
+                <a href="/download#source" className="mt-auto pt-6 text-sm text-accent hover:underline">
+                  Full steps →
+                </a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
+                <Bug className="size-5 text-accent" />
+                <h3 className="mt-6 text-xl font-medium">Report a miss</h3>
+                <p className="mt-2 text-muted">
+                  Missed detections and false alarms are the most useful reports. Open an issue with fake
+                  example text, never real secrets.
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
+                  <a href={ISSUES} className="text-accent hover:underline">Open an issue →</a>
+                  <a href={CONTRIBUTING} className="text-accent hover:underline">Contributing guide →</a>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
+                <ShieldAlert className="size-5 text-accent" />
+                <h3 className="mt-6 text-xl font-medium">Report a vulnerability</h3>
+                <p className="mt-2 text-muted">
+                  Found a way a screenshot could leak? Please don&apos;t open a public issue. Report it
+                  privately through GitHub instead.
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
+                  <a href={REPORT_VULN} className="text-accent hover:underline">Report privately →</a>
+                  <a href={SECURITY_POLICY} className="text-accent hover:underline">Security policy →</a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
       {/* FAQ */}
       <section id="faq" className="scroll-mt-20 border-t border-line py-28">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
@@ -364,7 +423,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section id="waitlist" className="scroll-mt-20 px-5 pb-28">
+      <section id="get-veil" className="scroll-mt-20 px-5 pb-28">
         <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-xl bg-[#18191f] px-8 py-24 text-center text-[#eceaf7] ring-1 ring-line">
           <GlyphMatrix
             glyphs="█▓▒░■□▪01#*"
@@ -380,14 +439,19 @@ export default function Home() {
           <h2 className="mx-auto max-w-3xl text-balance text-4xl font-medium tracking-[-0.035em] sm:text-6xl">
             Your next screenshot could leak a key.
           </h2>
-          <div className="mt-12 flex flex-col items-center gap-6">
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-[#eceaf7]/70">
+            Veil is free and open source. Download it, star it, or help it catch more.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Button href="/download">
-              <HardDriveDownload className="size-4" /> Download free
+              <HardDriveDownload className="size-4" /> Download
             </Button>
-            <p className="text-sm text-[#eceaf7]/60">
-              or get early access to Pro & Teams
-            </p>
-            <Waitlist />
+            <Button href={REPO} variant="light">
+              <Star className="size-4" /> Star on GitHub
+            </Button>
+            <Button href={CONTRIBUTING} variant="light">
+              <GitHubIcon /> Contribute
+            </Button>
           </div>
         </div>
       </section>

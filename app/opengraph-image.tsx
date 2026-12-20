@@ -21,7 +21,7 @@ export default function OG() {
             Your <span style={{ background: "#000", color: "#000", borderRadius: 8, padding: "0 16px" }}>secrets</span> stay yours.
           </span>
         </div>
-        <div style={{ fontSize: 26, color: "#f3f1fb" }}>On-device redaction for API keys, passwords, cards and PII.</div>
+        <div style={{ fontSize: 26, color: "#f3f1fb" }}>Free and open-source redaction for API keys, passwords, cards and PII. 100% on-device.</div>
       </div>
     ),
     size,

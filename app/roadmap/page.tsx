@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { roadmap, type RoadmapItem } from "@/lib/data";
 import { Container, PageHero } from "@/components/ui";
+import { ISSUES } from "@/lib/data";
 import { Reveal } from "@/components/reveal";
 
-export const metadata: Metadata = { title: "Roadmap", description: "What's shipped, what's in progress, and what's next for Veil." };
+export const metadata: Metadata = { title: "Roadmap", description: "What's shipped and what's next for Veil, the open-source screenshot redactor." };
 
-const columns: RoadmapItem["status"][] = ["Shipped", "In progress", "Planned", "Exploring"];
+const columns: RoadmapItem["status"][] = ["Shipped", "Planned", "Exploring"];
 const dot: Record<RoadmapItem["status"], string> = {
   Shipped: "bg-accent-bright",
-  "In progress": "bg-amber-400 animate-pulse",
   Planned: "bg-sky-400",
   Exploring: "bg-muted",
 };
@@ -16,8 +16,16 @@ const dot: Record<RoadmapItem["status"], string> = {
 export default function Roadmap() {
   return (
     <>
-      <PageHero title="Where Veil is going." sub="Built in the open. Have an idea or a format we should catch? Email hello@veil.app and it goes straight onto this board." />
-      <Container className="grid gap-8 py-24 md:grid-cols-2 lg:grid-cols-4">
+      <PageHero
+        title="Where Veil is going."
+        sub={
+          <>
+            Built in the open. Have an idea or a format we should catch?{" "}
+            <a href={ISSUES} className="underline underline-offset-4 hover:text-[#f3f1fb]">Open an issue on GitHub</a>.
+          </>
+        }
+      />
+      <Container className="grid gap-8 py-24 md:grid-cols-3">
         {columns.map((c, ci) => (
           <div key={c}>
             <h2 className="flex items-center gap-2 text-sm font-medium">

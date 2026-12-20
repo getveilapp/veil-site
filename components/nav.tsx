@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { Button, Container, Logo } from "./ui";
+import { Button, Container, GitHubIcon, Logo } from "./ui";
+import { REPO } from "@/lib/data";
 
 const links = [
   { href: "/#features", label: "Features" },
   { href: "/security", label: "Security" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/changelog", label: "Changelog" },
 ];
@@ -96,6 +96,13 @@ export function Nav() {
           </span>
         </nav>
         <div className={`flex items-center gap-2 ${away}`}>
+          <a
+            href={REPO}
+            aria-label="Veil on GitHub"
+            className="grid size-9 place-items-center rounded-md border border-line text-muted transition hover:text-fg"
+          >
+            <GitHubIcon />
+          </a>
           <ThemeToggle />
           <Button href="/download" className="hidden h-9 sm:inline-flex">
             Download
@@ -122,6 +129,9 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
+          <a href={REPO} className="flex items-center gap-2 rounded-lg px-2 py-3 text-lg">
+            <GitHubIcon /> GitHub
+          </a>
           <Button href="/download" className="mt-3">
             Download for free
           </Button>
