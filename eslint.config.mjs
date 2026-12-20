@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Magic UI registry code, kept as upstream ships it.
+    "components/magicui/**",
   ]),
 ]);
 
