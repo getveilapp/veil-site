@@ -24,7 +24,6 @@ import { Reveal } from "@/components/reveal";
 import { HeroMorph } from "@/components/hero-morph";
 import { PixelDownloadButton } from "@/components/pixel-download-button";
 import { Button, Container, GitHubIcon, SectionHeading, Sky } from "@/components/ui";
-import { KineticText } from "@/components/magicui/kinetic-text";
 import { GlyphMatrix } from "@/components/magicui/glyph-matrix";
 import { CONTRIBUTING, ISSUES, REPO, REPORT_VULN, SECURITY_POLICY, VERSION, faqs } from "@/lib/data";
 
@@ -48,7 +47,7 @@ export default function Home() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden text-[#f3f1fb]">
         <Sky />
-        <Container className="relative grid min-h-svh items-center gap-16 pb-20 pt-28 lg:grid-cols-[1.05fr_1fr]">
+        <Container className="relative grid min-h-svh grid-cols-1 items-center gap-16 pb-20 pt-28 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <a
               href="/changelog"
@@ -246,22 +245,12 @@ export default function Home() {
       </section>
 
       {/* PRIVACY ARCHITECTURE */}
-      <section className="border-t border-line pt-32">
-        <Container>
-          <div className="text-[clamp(3rem,11vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
-            <KineticText as="h2" text="Your pixels" />
-            <KineticText as="p" text="never leave." className="text-accent" />
-          </div>
-        </Container>
-      </section>
-      <section className="pb-32 pt-16">
+      <section className="border-t border-line py-32">
         <Container className="grid gap-16 lg:grid-cols-2 lg:items-center">
-          <p className="max-w-lg text-pretty text-lg text-muted">
-            Most redaction tools upload your image to find what to hide, which
-            is the leak you were trying to prevent. Veil&apos;s whole pipeline
-            runs in one local process, and the unredacted image never touches
-            disk.
-          </p>
+          <SectionHeading
+            title="Your pixels never leave."
+            sub="Most redaction tools upload your image to find what to hide, which is the leak you were trying to prevent. Veil's whole pipeline runs in one local process, and the unredacted image never touches disk."
+          />
           <Reveal>
             <ol className="relative space-y-3 font-mono text-sm">
               {[

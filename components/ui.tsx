@@ -124,7 +124,7 @@ export function Sky() {
       <GlassGlow className="-z-10" />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#202129]/70 via-[#202129]/10 to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#202129]/70 via-[#202129]/10 to-transparent max-md:bg-[#202129]/45"
       />
       <div
         aria-hidden

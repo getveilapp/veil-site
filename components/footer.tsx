@@ -35,7 +35,7 @@ export function Footer() {
         ))}
       </Container>
       <Container className="overflow-hidden">
-        <KineticText as="p" text="veil" className="-mb-[0.12em] justify-center text-[clamp(6rem,30vw,22rem)] leading-none tracking-[-0.06em] text-fg/90" />
+        <KineticText as="p" text="veil" className="-mb-[0.12em] justify-center text-[clamp(6rem,30vw,22rem)] leading-none tracking-[-0.06em] text-fg" />
       </Container>
       <Container className="flex flex-col justify-between gap-2 border-t border-line py-6 text-xs text-muted sm:flex-row">
         <p>

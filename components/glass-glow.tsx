@@ -1,27 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 
-// Recreates the Pryzm look the background was designed in, as four passes in one shader:
-//   Gradient  radial, center (0.50, 0.45), warp 0.60, flow (animated, FLOW below), scale 1.30, detail 1, contrast 1.25
-//   Glass     18 liquid-glass strips: Aceternity Liquid Glass's Snell's-law rim bend (scale 100,
-//             bevel 40, tint 0.02) ported into the shader. As 18 SVG backdrop-filters it ran at
-//             ~13-24 fps; here it's one GPU pass and works in every browser.
-//   Dither    blue noise, 8 levels, RGB, then additive grain 0.10; applied after the glass, both modes
-//   ?glass=shader  the previous sine-fluted glass (amount 0.55, shadows 0.30, highlights 0.12)
+// The app's reeded glass (veil repo, app/ui/glass.frag), ported to WebGL and scaled up for a page:
+//   Gradient  radial glow, warped by scrolling noise so its outline morphs while the centre drifts
+//   Glass     diagonal strips; each is one full dome, so light bends across its whole width
+//             (squircle slope -> Snell refraction, n = 1.5), with a rim catch-light and a shaded side
+//   Dither    interleaved-gradient noise, 16 levels per channel, then light grain
 // Colours, lightest → darkest: #dabbe9 #5359bb #353974 #202129
 const FRAG = `
 precision highp float;
 uniform vec2 u_res;
 uniform float u_dpr;
 uniform float u_time;
-uniform float u_old; // 1 = previous sine-fluted glass, 0 = liquid strips
 
-const vec2  CENTER = vec2(0.50, 0.45);
-const float WARP = 0.60, SCALE = 1.30, CONTRAST = 1.25, FLOW = 0.45;
-const float AMOUNT = 0.55, STRIPS = 18.0, SHADOWS = 0.30, HIGHLIGHTS = 0.12;
-const float LEVELS = 8.0, GRAIN = 0.10;
-const float BEVEL = 40.0, LENS = 100.0, GAIN = 1.35; // CSS px, CSS px, Aceternity's map gain
+const vec2  CENTER = vec2(0.76, 0.30);
+const float ANGLE = -0.66;                  // same lean as the app
+const float STRIPS = 7.0, MIN_STRIP = 120.0; // across the width; CSS px floor for phones
+const float BEND = 0.85;                    // max refraction, in strip widths
+const float RADIUS = 0.86, FLOW = 0.35;
 
 vec3 C0 = vec3(0.855, 0.733, 0.914); // #dabbe9
 vec3 C1 = vec3(0.325, 0.349, 0.733); // #5359bb
@@ -42,20 +39,18 @@ vec3 ramp(float t) {
 }
 
 vec3 gradient(vec2 uv) {
-  float aspect = u_res.x / u_res.y;
   float tt = u_time * FLOW;
-  vec2 p = uv * SCALE * 2.0;
-  // The blob: warp noise scrolls in two directions so its outline morphs, and the centre drifts.
+  vec2 p = uv * 2.6;
   vec2 w = vec2(noise(p + vec2(tt * 0.6, tt * 0.2)), noise(p + 7.3 - vec2(tt * 0.3, tt * 0.5))) - 0.5;
-  vec2 q = uv + w * WARP * 0.75;
-  vec2 c = CENTER + vec2(0.12 * sin(tt * 0.7), 0.08 * cos(tt * 0.5));
-  vec2 d = (q - c) * vec2(aspect, 1.0);
-  float t = clamp(length(d) / 0.78, 0.0, 1.0);
-  t = clamp((t - 0.5) * CONTRAST + 0.5, 0.0, 1.0);
-  return ramp(t);
+  // Lengths are in units of the shorter side, so on a tall phone hero the glow stays near the top.
+  vec2 k = u_res / min(u_res.x, u_res.y);
+  vec2 c = CENTER * vec2(k.x, 1.0) + vec2(0.10 * k.x * sin(tt * 0.7), 0.06 * cos(tt * 0.5));
+  vec2 d = uv * k + w * 0.45 * vec2(k.x, 1.0) - c;
+  float t = clamp(length(d) / RADIUS, 0.0, 1.0);
+  return ramp(clamp((t - 0.5) * 1.25 + 0.5, 0.0, 1.0));
 }
 
-// Aceternity's bendFromDepth: squircle dome slope -> refraction angle (n = 1.5). x: 0 rim, 1 flat.
+// Squircle dome slope -> refraction angle. x: 0 rim, 1 flat.
 float bendAt(float x) {
   float u = 1.0 - clamp(x, 0.0, 1.0);
   float den = pow(1.0 - pow(u, 4.0), 0.75);
@@ -64,39 +59,29 @@ float bendAt(float x) {
   return sin(ti - asin(sin(ti) / 1.5));
 }
 
+// frag: px from the top left. nudge: px across the strips, for antialiasing their edges.
+vec3 glass(vec2 frag, float nudge) {
+  vec2 across = vec2(cos(ANGLE), -sin(ANGLE));
+  float sw = max(u_res.x / STRIPS, MIN_STRIP * u_dpr);
+  float s = fract((dot(frag, across) + nudge) / sw);
+  float depth = min(s, 1.0 - s) * 2.0;
+  float dir = s < 0.5 ? 1.0 : -1.0;
+  float shift = BEND * sw * clamp(bendAt(depth) * 1.35, -1.0, 1.0) * dir;
+  vec3 col = gradient((frag + across * shift) / u_res);
+  col = mix(col, vec3(1.0), 0.14 * clamp(1.0 - s / 0.05, 0.0, 1.0));   // rim catch-light
+  col = mix(col, vec3(0.0), 0.38 * clamp((s - 0.5) / 0.5, 0.0, 1.0));  // shaded side
+  return col;
+}
+
 void main() {
-  vec2 frag = gl_FragCoord.xy;
-  vec2 uv = frag / u_res;
-  uv.y = 1.0 - uv.y;
-  float sw = u_res.x / STRIPS;
-  float lx = mod(frag.x, sw);
-  float s = lx / sw;
-  vec3 col;
+  vec2 frag = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
+  vec3 col = 0.5 * (glass(frag, -0.35) + glass(frag, 0.35));
 
-  if (u_old > 0.5) {
-    // Fluted glass: each strip shows its own shifted, stretched slice of the gradient.
-    float bend = sin((s - 0.5) * 3.14159);
-    col = gradient(vec2(uv.x + bend * AMOUNT / STRIPS * 1.6, uv.y + bend * AMOUNT * 0.04));
-    col *= 1.0 - SHADOWS * pow(s, 2.2);
-    col += HIGHLIGHTS * (1.0 - smoothstep(0.0, 0.035, min(s, 1.0 - s) * 2.0));
-  } else {
-    // Liquid strips: within BEVEL of either side edge, light bends toward the strip's centre.
-    float bevel = min(BEVEL * u_dpr, sw * 0.5);
-    float depth = min(lx, sw - lx);
-    float dir = lx < sw * 0.5 ? 1.0 : -1.0;
-    float shift = LENS * 0.5 * clamp(bendAt(depth / bevel) * GAIN, -1.0, 1.0) * dir * u_dpr;
-    col = gradient(vec2(uv.x + shift / u_res.x, uv.y));
-    col = mix(col, vec3(1.0), 0.02);                                     // tint
-    col = mix(col, vec3(1.0), 0.10 * clamp(1.0 - s / 0.06, 0.0, 1.0));   // left rim catch-light
-    col = mix(col, vec3(0.0), 0.22 * clamp((s - 0.55) / 0.45, 0.0, 1.0)); // shade to the right
-  }
-
-  // Dither (interleaved-gradient noise, 8 levels per channel), then additive grain.
   // Last, in screen space, so the glass never bends the pattern.
   vec2 px = floor(frag / max(u_dpr, 1.0));
   float bn = fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
-  col = floor(clamp(col, 0.0, 1.0) * (LEVELS - 1.0) + bn) / (LEVELS - 1.0);
-  col += (hash(px * 1.37) - 0.5) * GRAIN;
+  col = floor(clamp(col, 0.0, 1.0) * 15.0 + bn) / 15.0;
+  col += (hash(px * 1.37) - 0.5) * 0.05;
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
@@ -105,15 +90,8 @@ const VERT = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }
 
 /** Animated shader background. Fills its positioned parent. ~30 fps, paused off-screen,
  *  in background tabs and under prefers-reduced-motion (one still frame). */
-const noop = () => () => {};
-// ?glass=shader shows the previous look, for side-by-side comparison.
-const wantsOld = () => location.search.includes("glass=shader");
-
 export function GlassGlow({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const old = useSyncExternalStore(noop, wantsOld, () => false);
-  const oldRef = useRef(0);
-  const redraw = useRef(() => {});
 
   useEffect(() => {
     const canvas = ref.current!;
@@ -147,19 +125,16 @@ export function GlassGlow({ className = "" }: { className?: string }) {
     const uRes = gl.getUniformLocation(prog, "u_res");
     const uDpr = gl.getUniformLocation(prog, "u_dpr");
     const uTime = gl.getUniformLocation(prog, "u_time");
-    const uOld = gl.getUniformLocation(prog, "u_old");
 
-    let t = 0,
+    let t = 12, // same opening frame as the app
       last = 0,
       raf = 0,
       onScreen = true;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const draw = () => {
       gl.uniform1f(uTime, t);
-      gl.uniform1f(uOld, oldRef.current);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    redraw.current = draw;
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
@@ -208,11 +183,6 @@ export function GlassGlow({ className = "" }: { className?: string }) {
     };
   }, []);
 
-  useEffect(() => {
-    oldRef.current = old ? 1 : 0;
-    redraw.current();
-  }, [old]);
-
   return (
     <>
       <canvas
@@ -221,7 +191,7 @@ export function GlassGlow({ className = "" }: { className?: string }) {
         className={`absolute inset-0 size-full ${className}`}
         style={{
           background:
-            "radial-gradient(60% 70% at 50% 45%, #5359bb, #353974 55%, #202129)",
+            "radial-gradient(60% 70% at 76% 30%, #5359bb, #353974 55%, #202129)",
         }}
       />
     </>

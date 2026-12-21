@@ -23,7 +23,7 @@ export function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle color theme"
-      className="grid size-9 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
+      className="grid size-9 place-items-center rounded-lg border border-line bg-bg/65 text-fg/80 transition-colors hover:text-fg"
     >
       <Sun className="hidden size-4 dark:block" />
       <Moon className="size-4 dark:hidden" />
@@ -61,7 +61,7 @@ export function Nav() {
         </Link>
         <nav
           className={`absolute left-1/2 top-3 hidden -translate-x-1/2 items-center overflow-hidden rounded-full border border-line p-[3px] backdrop-blur-[14px] backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 md:flex ${
-            pill ? "bg-bg/75 shadow-lg shadow-black/20" : "bg-bg/30"
+            pill ? "bg-bg/75 shadow-lg shadow-black/20" : "bg-bg/65"
           }`}
         >
           {links.map((l) => (
@@ -69,7 +69,7 @@ export function Nav() {
               key={l.href}
               href={l.href}
               className={`rounded-full px-3.5 py-2 text-sm transition hover:bg-fg/10 hover:text-fg ${
-                path === l.href ? "bg-fg/10 text-fg" : "text-muted"
+                path === l.href ? "bg-fg/10 text-fg" : pill ? "text-muted" : "text-fg/80"
               }`}
             >
               {l.label}
@@ -101,7 +101,7 @@ export function Nav() {
           <a
             href={REPO}
             aria-label="Veil on GitHub"
-            className="grid size-9 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
+            className="grid size-9 place-items-center rounded-lg border border-line bg-bg/65 text-fg/80 transition-colors hover:text-fg"
           >
             <GitHubIcon />
           </a>
@@ -110,7 +110,7 @@ export function Nav() {
             Download
           </Button>
           <button
-            className="grid size-9 place-items-center rounded-lg border border-line md:hidden"
+            className="grid size-9 place-items-center rounded-lg border border-line bg-bg/65 md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
             aria-expanded={open}
