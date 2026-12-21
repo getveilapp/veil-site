@@ -102,12 +102,16 @@ export default function Home() {
       </section>
 
       {/* WORKS WITH */}
-      <section className="border-y border-line py-20">
+      <section className="border-y border-line py-10">
         <Container>
-          <p className="text-balance text-center text-sm leading-6 text-muted">
-            <span className="text-fg">Works anywhere you paste an image.</span>{" "}
-            {apps.join(", ")} and the rest.
+          <p className="text-center text-sm text-muted">
+            Paste safely into every app your team lives in
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-lg font-semibold tracking-tight text-muted/70">
+            {apps.map((a) => (
+              <span key={a}>{a}</span>
+            ))}
+          </div>
         </Container>
       </section>
 
