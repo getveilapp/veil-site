@@ -51,7 +51,9 @@ export function Nav() {
   return (
     // Fixed 65px tall either way, so the page never jumps.
     <header
-      className={`sticky top-0 z-50 h-[65px] ${scrolled || open ? "" : "dark"} ${open ? "bg-bg" : ""}`}
+      className={`sticky top-0 z-50 h-[65px] ${scrolled || open ? "" : "dark"} ${open ? "bg-bg" : ""} ${
+        scrolled ? "max-md:border-b max-md:border-line max-md:bg-bg" : ""
+      }`}
     >
       <Container className="relative flex h-16 items-center justify-between">
         <Link href="/" aria-label="Veil home" className={away}>
