@@ -16,7 +16,7 @@ uniform float u_time;
 
 const vec2  CENTER = vec2(0.76, 0.30);
 const float ANGLE = -0.66;                  // same lean as the app
-const float STRIPS = 7.0, MIN_STRIP = 120.0; // across the width; CSS px floor for phones
+const float STRIPS = 11.0, MIN_STRIP = 80.0; // across the width; CSS px floor for phones
 const float BEND = 0.85;                    // max refraction, in strip widths
 const float RADIUS = 0.86, FLOW = 0.35;
 
