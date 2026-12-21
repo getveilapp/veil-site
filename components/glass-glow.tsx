@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // The app's reeded glass (veil repo, app/ui/glass.frag), ported to WebGL and scaled up for a page:
-//   Gradient  three wide, flat blobs, warped by scrolling noise so their outlines morph as they drift
+//   Gradient  one big top-right bloom and four medium blobs, warped by scrolling noise so their outlines morph as they drift
 //   Glass     diagonal strips; each is one full dome, so light bends across its whole width
 //             (squircle slope -> Snell refraction, n = 1.5), with a rim catch-light and a shaded side
 //   Dither    interleaved-gradient noise, 16 levels per channel, then light grain
@@ -37,7 +37,7 @@ vec3 ramp(float t) {
   return mix(C2, C3, (t - 0.68) / 0.32);
 }
 
-// One wide, flat blob: 0 at its core, 1 at its edge. c and r are x: share of the width, y: share of
+// One soft blob: 0 at its core, 1 at its edge. c and r are x: share of the width, y: share of
 // the shorter side. Each drifts sideways on its own phase.
 float blob(vec2 q, vec2 k, vec2 c, vec2 r, float phase) {
   float tt = u_time * FLOW;
@@ -58,9 +58,13 @@ vec3 gradient(vec2 uv) {
   vec2 p = uv * k * 2.2;
   vec2 w = vec2(noise(p + vec2(tt * 0.6, tt * 0.2)), noise(p + 7.3 - vec2(tt * 0.3, tt * 0.5))) - 0.5;
   vec2 q = uv * k + w * vec2(0.30, 0.16);
-  float t =   blob(q, k, vec2(0.70, 0.13), vec2(0.37, 0.24), 0.0);
-  t = smin(t, blob(q, k, vec2(0.92, 0.49), vec2(0.36, 0.21), 2.1) + 0.04);
-  t = smin(t, blob(q, k, vec2(0.66, 0.84), vec2(0.34, 0.19), 5.3) + 0.08);
+  // The big bloom in the top right, then medium ones scattered around it. The added constant dims a
+  // blob: the ones on the left sit behind text, so they stay deep blue and never reach lilac.
+  float t =   blob(q, k, vec2(0.86, 0.10), vec2(0.40, 0.46), 0.0);
+  t = smin(t, blob(q, k, vec2(0.50, 0.08), vec2(0.26, 0.24), 3.4) + 0.22);
+  t = smin(t, blob(q, k, vec2(0.96, 0.68), vec2(0.30, 0.27), 2.1) + 0.06);
+  t = smin(t, blob(q, k, vec2(0.62, 0.86), vec2(0.34, 0.26), 5.3) + 0.08);
+  t = smin(t, blob(q, k, vec2(0.20, 0.92), vec2(0.26, 0.22), 1.2) + 0.36);
   return ramp(clamp((t - 0.5) * 1.25 + 0.5, 0.0, 1.0));
 }
 
