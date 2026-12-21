@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // The app's reeded glass (veil repo, app/ui/glass.frag), ported to WebGL and scaled up for a page:
-//   Gradient  radial glow, warped by scrolling noise so its outline morphs while the centre drifts
+//   Gradient  five thin, wide blobs, warped by scrolling noise so their outlines morph as they drift
 //   Glass     diagonal strips; each is one full dome, so light bends across its whole width
 //             (squircle slope -> Snell refraction, n = 1.5), with a rim catch-light and a shaded side
 //   Dither    interleaved-gradient noise, 16 levels per channel, then light grain
@@ -14,11 +14,10 @@ uniform vec2 u_res;
 uniform float u_dpr;
 uniform float u_time;
 
-const vec2  CENTER = vec2(0.76, 0.30);
 const float ANGLE = -0.66;                  // same lean as the app
 const float STRIPS = 11.0, MIN_STRIP = 80.0; // across the width; CSS px floor for phones
-const float BEND = 0.85;                    // max refraction, in strip widths
-const float RADIUS = 0.86, FLOW = 0.35;
+const float BEND = 1.10;                    // max refraction, in strip widths
+const float FLOW = 0.35;
 
 vec3 C0 = vec3(0.855, 0.733, 0.914); // #dabbe9
 vec3 C1 = vec3(0.325, 0.349, 0.733); // #5359bb
@@ -38,15 +37,32 @@ vec3 ramp(float t) {
   return mix(C2, C3, (t - 0.68) / 0.32);
 }
 
+// One thin, wide blob: 0 at its core, 1 at its edge. c and r are x: share of the width, y: share of
+// the shorter side. Each drifts sideways on its own phase.
+float blob(vec2 q, vec2 k, vec2 c, vec2 r, float phase) {
+  float tt = u_time * FLOW;
+  c += vec2(0.07 * sin(tt * 0.7 + phase), 0.03 * cos(tt * 0.5 + phase * 1.7));
+  return length((q - c * vec2(k.x, 1.0)) / (r * vec2(k.x, 1.0)));
+}
+
+// Smooth minimum, so blobs melt together where they meet.
+float smin(float a, float b) {
+  float h = clamp(0.5 + 0.5 * (b - a) / 0.25, 0.0, 1.0);
+  return mix(b, a, h) - 0.25 * h * (1.0 - h);
+}
+
 vec3 gradient(vec2 uv) {
   float tt = u_time * FLOW;
-  vec2 p = uv * 2.6;
-  vec2 w = vec2(noise(p + vec2(tt * 0.6, tt * 0.2)), noise(p + 7.3 - vec2(tt * 0.3, tt * 0.5))) - 0.5;
-  // Lengths are in units of the shorter side, so on a tall phone hero the glow stays near the top.
+  // Heights are in units of the shorter side, so on a tall phone hero the glow stays near the top.
   vec2 k = u_res / min(u_res.x, u_res.y);
-  vec2 c = CENTER * vec2(k.x, 1.0) + vec2(0.10 * k.x * sin(tt * 0.7), 0.06 * cos(tt * 0.5));
-  vec2 d = uv * k + w * 0.45 * vec2(k.x, 1.0) - c;
-  float t = clamp(length(d) / RADIUS, 0.0, 1.0);
+  vec2 p = uv * k * 2.2;
+  vec2 w = vec2(noise(p + vec2(tt * 0.6, tt * 0.2)), noise(p + 7.3 - vec2(tt * 0.3, tt * 0.5))) - 0.5;
+  vec2 q = uv * k + w * vec2(0.30, 0.16);
+  float t =   blob(q, k, vec2(0.68, 0.10), vec2(0.36, 0.16), 0.0);
+  t = smin(t, blob(q, k, vec2(0.90, 0.33), vec2(0.34, 0.14), 2.1) + 0.04);
+  t = smin(t, blob(q, k, vec2(0.58, 0.47), vec2(0.24, 0.10), 4.0) + 0.16);
+  t = smin(t, blob(q, k, vec2(0.92, 0.64), vec2(0.30, 0.12), 1.2) + 0.08);
+  t = smin(t, blob(q, k, vec2(0.68, 0.84), vec2(0.34, 0.12), 5.3) + 0.08);
   return ramp(clamp((t - 0.5) * 1.25 + 0.5, 0.0, 1.0));
 }
 
