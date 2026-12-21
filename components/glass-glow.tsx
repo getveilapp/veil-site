@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // The app's reeded glass (veil repo, app/ui/glass.frag), ported to WebGL and scaled up for a page:
-//   Gradient  one big top-right bloom and four medium blobs, warped by scrolling noise so their outlines morph as they drift
+//   Gradient  a big top-right bloom with a tail, and smaller blobs, warped by scrolling noise so their outlines morph as they drift
 //   Glass     diagonal strips; each is one full dome, so light bends across its whole width
 //             (squircle slope -> Snell refraction, n = 1.5), with a rim catch-light and a shaded side
 //   Dither    interleaved-gradient noise, 16 levels per channel, then light grain
@@ -13,6 +13,7 @@ precision highp float;
 uniform vec2 u_res;
 uniform float u_dpr;
 uniform float u_time;
+uniform vec2 u_mouse; // eased pointer, -1..1 from the middle of the window
 
 const float ANGLE = -0.66;                  // same lean as the app
 const float STRIPS = 11.0, MIN_STRIP = 80.0; // across the width; CSS px floor for phones
@@ -38,10 +39,11 @@ vec3 ramp(float t) {
 }
 
 // One soft blob: 0 at its core, 1 at its edge. c and r are x: share of the width, y: share of
-// the shorter side. Each drifts sideways on its own phase.
-float blob(vec2 q, vec2 k, vec2 c, vec2 r, float phase) {
+// the shorter side. Each drifts sideways on its own phase, and leans with the mouse by its depth.
+float blob(vec2 q, vec2 k, vec2 c, vec2 r, float phase, float depth) {
   float tt = u_time * FLOW;
   c += vec2(0.07 * sin(tt * 0.7 + phase), 0.03 * cos(tt * 0.5 + phase * 1.7));
+  c += u_mouse * vec2(0.05, 0.03) * depth;
   return length((q - c * vec2(k.x, 1.0)) / (r * vec2(k.x, 1.0)));
 }
 
@@ -58,13 +60,16 @@ vec3 gradient(vec2 uv) {
   vec2 p = uv * k * 2.2;
   vec2 w = vec2(noise(p + vec2(tt * 0.6, tt * 0.2)), noise(p + 7.3 - vec2(tt * 0.3, tt * 0.5))) - 0.5;
   vec2 q = uv * k + w * vec2(0.30, 0.16);
-  // The big bloom in the top right, then medium ones scattered around it. The added constant dims a
-  // blob: the ones on the left sit behind text, so they stay deep blue and never reach lilac.
-  float t =   blob(q, k, vec2(0.86, 0.10), vec2(0.40, 0.46), 0.0);
-  t = smin(t, blob(q, k, vec2(0.50, 0.08), vec2(0.26, 0.24), 3.4) + 0.22);
-  t = smin(t, blob(q, k, vec2(0.96, 0.68), vec2(0.30, 0.27), 2.1) + 0.06);
-  t = smin(t, blob(q, k, vec2(0.62, 0.86), vec2(0.34, 0.26), 5.3) + 0.08);
-  t = smin(t, blob(q, k, vec2(0.20, 0.92), vec2(0.26, 0.22), 1.2) + 0.36);
+  // The big bloom in the top right with a tail running left under the nav (same phase and depth, so
+  // they move as one), then medium blobs scattered around. The added constant dims a blob: the ones
+  // on the left sit behind text, so they stay deep blue and never reach lilac.
+  float t =   blob(q, k, vec2(0.87, 0.10), vec2(0.45, 0.54), 0.0, 0.6);
+  t = smin(t, blob(q, k, vec2(0.58, 0.06), vec2(0.42, 0.27), 0.0, 0.6) + 0.06);
+  t = smin(t, blob(q, k, vec2(0.42, 0.10), vec2(0.24, 0.22), 3.4, 1.0) + 0.26);
+  t = smin(t, blob(q, k, vec2(0.10, 0.05), vec2(0.22, 0.25), 0.9, 1.0) + 0.42);
+  t = smin(t, blob(q, k, vec2(0.96, 0.68), vec2(0.30, 0.27), 2.1, 0.8) + 0.06);
+  t = smin(t, blob(q, k, vec2(0.62, 0.86), vec2(0.34, 0.26), 5.3, 1.0) + 0.08);
+  t = smin(t, blob(q, k, vec2(0.20, 0.92), vec2(0.26, 0.22), 1.2, 0.8) + 0.36);
   return ramp(clamp((t - 0.5) * 1.25 + 0.5, 0.0, 1.0));
 }
 
@@ -144,6 +149,22 @@ export function GlassGlow({ className = "" }: { className?: string }) {
     const uDpr = gl.getUniformLocation(prog, "u_dpr");
     const uTime = gl.getUniformLocation(prog, "u_time");
 
+    const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+    // Mouse: blobs lean a little with the pointer. Scroll: the drift runs up to ~4x while scrolling.
+    const target = { x: 0, y: 0 };
+    const mouse = { x: 0, y: 0 };
+    let kick = 0,
+      boost = 0;
+    const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      target.x = (e.clientX / innerWidth) * 2 - 1;
+      target.y = (e.clientY / innerHeight) * 2 - 1;
+    };
+    const onScroll = () => {
+      kick = 3;
+    };
+
     let t = 12, // same opening frame as the app
       last = 0,
       raf = 0,
@@ -151,6 +172,7 @@ export function GlassGlow({ className = "" }: { className?: string }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const draw = () => {
       gl.uniform1f(uTime, t);
+      gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const resize = () => {
@@ -165,7 +187,13 @@ export function GlassGlow({ className = "" }: { className?: string }) {
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (now - last < 33) return; // ~30 fps is plenty for a slow drift
-      t += Math.min((now - last) / 1000, 0.1);
+      const dt = Math.min((now - last) / 1000, 0.1);
+      const ease = 1 - Math.exp(-dt * 3);
+      mouse.x += (target.x - mouse.x) * ease;
+      mouse.y += (target.y - mouse.y) * ease;
+      kick *= Math.exp(-dt * 3);
+      boost += (kick - boost) * (1 - Math.exp(-dt * 8));
+      t += dt * (1 + boost);
       last = now;
       draw();
     };
@@ -188,6 +216,8 @@ export function GlassGlow({ className = "" }: { className?: string }) {
     });
     io.observe(canvas);
     document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     reduce.addEventListener("change", sync);
     sync();
 
@@ -197,6 +227,8 @@ export function GlassGlow({ className = "" }: { className?: string }) {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("scroll", onScroll);
       reduce.removeEventListener("change", sync);
     };
   }, []);
