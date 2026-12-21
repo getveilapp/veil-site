@@ -31,7 +31,7 @@ function Box({ text, label }: { text: string; label: string }) {
 
 export function EditorDemo() {
   return (
-    <div className="space-y-2 rounded-xl border border-white/10 bg-[#1b1c22] p-5 font-mono text-[13px] text-[#e4e2f3]">
+    <div className="space-y-2 rounded border border-white/10 bg-[#1b1c22] p-5 font-mono text-[13px] text-[#e4e2f3]">
       {items.map((it) => (
         <p key={it.label} className="flex items-center justify-between gap-3">
           <span className="text-white/40">{it.label.toLowerCase()}:</span>

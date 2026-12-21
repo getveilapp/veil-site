@@ -103,12 +103,12 @@ export function HeroDemo() {
               transition={{ duration: 1.4, ease: "easeInOut" }}
               className="pointer-events-none absolute inset-x-0 h-16 -translate-y-full bg-gradient-to-b from-transparent to-[#5359bb]/25"
             >
-              <div className="absolute inset-x-0 bottom-0 h-px bg-[#5359bb] shadow-[0_0_12px_#5359bb]" />
+              <div className="absolute inset-x-0 bottom-0 h-px bg-[#5359bb]" />
             </motion.div>
           )}
 
           <div className="flex gap-3">
-            <div className="size-8 shrink-0 rounded-md bg-gradient-to-br from-[#dabbe9] to-[#5359bb]" />
+            <div className="size-8 shrink-0 rounded-md bg-[#3a3b4a] ring-1 ring-white/15" />
             <div className="min-w-0">
               <p className="font-sans text-[13px]">
                 <S label="Person" phase={phase} i={0}>

@@ -33,7 +33,7 @@ export const detectors: Detector[] = [
   { name: "PINs & access codes", group: "Financial", example: "PIN: ••••" },
   { name: "Bank & routing numbers", group: "Financial", example: "021000•••" },
   { name: "IBANs", group: "Financial", example: "DE89 3704 ••••" },
-  { name: "Salary figures", group: "Financial", example: "$142,000 / yr" },
+  { name: "Salary figures", group: "Financial", example: "$•••,••• / yr" },
   { name: "Social Security numbers", group: "Identity", example: "•••-••-6789" },
   { name: "IDs & licenses", group: "Identity", example: "DL: D12••••" },
   { name: "Dates of birth", group: "Identity", example: "DOB 04/••/19••" },
@@ -43,7 +43,7 @@ export const detectors: Detector[] = [
   { name: "Phone numbers", group: "Contact", example: "+1 (555) •••-••••" },
   { name: "Street addresses", group: "Contact", example: "1•• Market St" },
   { name: "City + ZIP", group: "Contact", example: "Austin, TX 78•••" },
-  { name: "Chat senders", group: "Contact", example: "Alex K. 10:42 AM" },
+  { name: "Chat senders", group: "Contact", example: "•••••• 10:42 AM" },
   { name: "IPv4 addresses", group: "Network", example: "10.0.•.•" },
   { name: "IPv6 addresses", group: "Network", example: "2001:db8::••" },
 ];

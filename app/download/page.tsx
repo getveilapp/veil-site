@@ -27,7 +27,7 @@ export default function Download() {
           {platforms.map((p) => (
             <div key={p.name} className="rounded-xl border border-line bg-card p-8">
               <p.icon className="size-7" />
-              <h2 className="mt-6 text-2xl font-semibold">{p.name}</h2>
+              <h2 className="mt-6 text-2xl font-medium">{p.name}</h2>
               <p className="mt-1 text-sm text-muted">v{VERSION} · {p.req}</p>
               <p className="mt-4 font-mono text-xs text-muted">Screenshot to clipboard: <span className="text-fg">{p.shortcut}</span></p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -40,7 +40,7 @@ export default function Download() {
 
         <div className="mt-6 rounded-xl border border-line bg-card p-7">
           <h2 className="flex items-center gap-3 text-lg font-medium">
-            <ShieldCheck className="size-5 text-accent" /> First launch: the builds aren&apos;t code-signed yet
+            <ShieldCheck className="size-5 text-muted" /> First launch: the builds aren&apos;t code-signed yet
           </h2>
           <div className="mt-5 grid gap-6 text-sm text-muted md:grid-cols-2">
             <p>
@@ -58,8 +58,8 @@ export default function Download() {
           </p>
         </div>
 
-        <h2 id="source" className="mt-24 flex scroll-mt-24 items-center gap-3 text-3xl font-semibold tracking-tight">
-          <Terminal className="size-6 text-accent" /> Build from source
+        <h2 id="source" className="mt-24 flex scroll-mt-24 items-center gap-3 text-3xl font-medium tracking-tight">
+          <Terminal className="size-6 text-muted" /> Build from source
         </h2>
         <p className="mt-4 max-w-2xl text-muted">
           Prefer to see what you run? Veil runs from source with Python 3.12 and Tesseract. To build the installers
@@ -70,7 +70,7 @@ export default function Download() {
             <li key={t} className="rounded-xl border border-line bg-card p-6">
               <p className="font-mono text-xs text-accent">Step {i + 1}</p>
               <h3 className="mt-2 text-lg font-medium">{t}</h3>
-              <pre className="mt-4 overflow-x-auto rounded-lg bg-black px-4 py-3 font-mono text-sm text-[#e4e2f3]"><code>{cmd}</code></pre>
+              <pre className="mt-4 overflow-x-auto rounded bg-black px-4 py-3 font-mono text-sm text-[#e4e2f3]"><code>{cmd}</code></pre>
               <p className="mt-3 text-sm text-muted">{note}</p>
             </li>
           ))}

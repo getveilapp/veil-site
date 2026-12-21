@@ -23,7 +23,7 @@ export function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle color theme"
-      className="grid size-9 place-items-center rounded-md border border-line text-muted transition hover:text-fg"
+      className="grid size-9 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
     >
       <Sun className="hidden size-4 dark:block" />
       <Moon className="size-4 dark:hidden" />
@@ -45,7 +45,7 @@ export function Nav() {
 
   const pill = scrolled && !open;
   // Scrolled (md+): logo and right-side actions slide away; the centre link pill stays and gains the CTA.
-  const away = `transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+  const away = `transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
     pill ? "md:pointer-events-none md:-translate-y-[150%] md:opacity-0" : ""
   }`;
   return (
@@ -75,7 +75,7 @@ export function Nav() {
           ))}
           <span
             aria-hidden={!pill}
-            className={`grid transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+            className={`grid transition-[grid-template-columns,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
               pill
                 ? "ml-1 grid-cols-[1fr] opacity-100"
                 : "grid-cols-[0fr] opacity-0"
@@ -99,7 +99,7 @@ export function Nav() {
           <a
             href={REPO}
             aria-label="Veil on GitHub"
-            className="grid size-9 place-items-center rounded-md border border-line text-muted transition hover:text-fg"
+            className="grid size-9 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
           >
             <GitHubIcon />
           </a>
@@ -108,7 +108,7 @@ export function Nav() {
             Download
           </Button>
           <button
-            className="grid size-9 place-items-center rounded-md border border-line md:hidden"
+            className="grid size-9 place-items-center rounded-lg border border-line md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
             aria-expanded={open}

@@ -31,7 +31,7 @@ export default function Security() {
           {guarantees.map((g, i) => (
             <Reveal key={g.t} delay={i * 0.05}>
               <div className="h-full rounded-xl border border-line bg-card p-7">
-                <g.icon className="size-5 text-accent" />
+                <g.icon className="size-5 text-muted" />
                 <h2 className="mt-6 text-xl font-medium">{g.t}</h2>
                 <p className="mt-2 text-muted">{g.d}</p>
               </div>
@@ -39,8 +39,8 @@ export default function Security() {
           ))}
         </div>
 
-        <h2 className="mt-24 flex items-center gap-3 text-3xl font-semibold tracking-tight">
-          <ShieldCheck className="size-6 text-accent" /> Threat model
+        <h2 className="mt-24 flex items-center gap-3 text-3xl font-medium tracking-tight">
+          <ShieldCheck className="size-6 text-muted" /> Threat model
         </h2>
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -56,7 +56,7 @@ export default function Security() {
                 <tr key={t} className="border-b border-line">
                   <td className="py-4 pr-4">{t}</td>
                   <td className="py-4 pr-4">
-                    <span className={`rounded-md px-2.5 py-0.5 text-xs ${s === "Out of scope" ? "bg-fg/5 text-muted" : s === "Partial" ? "bg-amber-400/15 text-amber-500" : "bg-accent-bright/15 text-accent"}`}>{s}</span>
+                    <span className={`rounded-md px-2.5 py-0.5 text-xs ${s === "Out of scope" ? "bg-fg/5 text-muted" : s === "Partial" ? "bg-warn/12 text-warn-text" : "bg-accent-bright/15 text-accent"}`}>{s}</span>
                   </td>
                   <td className="py-4 text-muted">{h}</td>
                 </tr>
@@ -65,8 +65,8 @@ export default function Security() {
           </table>
         </div>
 
-        <div className="mt-16 flex gap-4 rounded-xl border border-amber-400/30 bg-amber-400/5 p-6">
-          <TriangleAlert className="size-5 shrink-0 text-amber-500" />
+        <div className="mt-16 flex gap-4 rounded-xl border border-warn/30 bg-warn/12 p-6">
+          <TriangleAlert className="size-5 shrink-0 text-warn-text" />
           <p className="text-sm text-muted">
             <span className="font-medium text-fg">Why we warn about blur.</span> Blurred and pixelated text can sometimes be
             recovered by matching it against rendered candidates, especially short, fixed-format values like card numbers.
@@ -76,7 +76,7 @@ export default function Security() {
 
         <div className="mt-24 grid gap-8 rounded-xl border border-line bg-card p-8 md:grid-cols-[1.4fr_1fr] md:items-center">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">Found a security problem?</h2>
+            <h2 className="text-2xl font-medium tracking-tight">Found a security problem?</h2>
             <p className="mt-3 text-muted">
               Please don&apos;t open a public issue. Report it privately through GitHub. In scope: any way a screenshot,
               its text or a finding could leave the machine or reach disk unredacted, redactions that leave a secret

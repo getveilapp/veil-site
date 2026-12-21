@@ -12,6 +12,7 @@
   --accent-bright: #5359bb;
   --accent-fg: #f3f1fb;
   --redact: #202129;
+  --warn-text: #7d5410;
 }
 
 .dark {
@@ -24,6 +25,7 @@
   --accent-bright: #5359bb;
   --accent-fg: #f3f1fb;
   --redact: #000000;
+  --warn-text: #e0a94a;
 }
 
 @theme inline {
@@ -36,6 +38,8 @@
   --color-accent-bright: var(--accent-bright);
   --color-accent-fg: var(--accent-fg);
   --color-redact: var(--redact);
+  --color-warn: #e0a94a;
+  --color-warn-text: var(--warn-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { roadmap, type RoadmapItem } from "@/lib/data";
-import { Container, PageHero } from "@/components/ui";
+import { Container, PageHero, WithFlags } from "@/components/ui";
 import { ISSUES } from "@/lib/data";
 import { Reveal } from "@/components/reveal";
 
@@ -36,7 +36,7 @@ export default function Roadmap() {
               {roadmap.filter((r) => r.status === c).map((r, i) => (
                 <Reveal key={r.title} delay={ci * 0.05 + i * 0.04}>
                   <div className="rounded-xl border border-line bg-card p-5">
-                    <h3 className="font-medium">{r.title}</h3>
+                    <h3 className="font-medium"><WithFlags text={r.title} /></h3>
                     <p className="mt-1.5 text-sm text-muted">{r.body}</p>
                   </div>
                 </Reveal>

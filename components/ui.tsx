@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { GlassGlow } from "./glass-glow";
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -54,7 +54,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
-      <h2 className="text-balance text-3xl tracking-[-0.03em] sm:text-5xl">
+      <h2 className="text-balance text-3xl font-medium tracking-[-0.03em] sm:text-5xl">
         {title}
       </h2>
       {sub && <p className="mt-5 text-pretty text-lg text-muted">{sub}</p>}
@@ -64,10 +64,8 @@ export function SectionHeading({
 
 const btn = {
   primary:
-    "bg-accent-bright text-accent-fg font-mono uppercase tracking-[0.12em] text-xs shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_0_rgb(0_0_0/0.18),0_1px_2px_rgb(0_0_0/0.3)] hover:brightness-110 active:translate-y-px",
+    "bg-accent-bright text-accent-fg text-sm shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_0_rgb(0_0_0/0.18),0_1px_2px_rgb(0_0_0/0.3)] hover:brightness-110 active:translate-y-px",
   ghost: "border border-line text-sm hover:bg-fg/5",
-  light:
-    "bg-[#f1f0f8] text-[#202129] text-sm shadow-[inset_0_1px_0_#fff,0_1px_2px_rgb(0_0_0/0.3)] hover:bg-white active:translate-y-px",
 };
 
 export function Button({
@@ -83,7 +81,7 @@ export function Button({
   className?: string;
   children: ReactNode;
 }) {
-  const cls = `inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${btn[variant]} ${className}`;
+  const cls = `inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${btn[variant]} ${className}`;
   return href.startsWith("/") ? (
     <Link href={href} className={cls} tabIndex={tabIndex}>
       {children}
@@ -96,12 +94,26 @@ export function Button({
 }
 
 /** A black redaction bar, the brand motif. */
-export function Bar({ className = "" }: { className?: string }) {
+export function Bar({ className = "", style }: { className?: string; style?: CSSProperties }) {
   return (
     <span
       aria-hidden
+      style={style}
       className={`inline-block h-[0.8em] translate-y-[0.08em] rounded-[3px] bg-redact ring-1 ring-fg/15 ${className}`}
     />
+  );
+}
+
+/** Text with CLI flags set as code, so Geist doesn't join "--" into a dash. */
+export function WithFlags({ text }: { text: string }) {
+  return text.split(/(--\w+)/).map((part, i) =>
+    i % 2 ? (
+      <code key={i} className="rounded bg-fg/5 px-1 font-mono text-[0.9em] text-fg [font-variant-ligatures:none]">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
   );
 }
 

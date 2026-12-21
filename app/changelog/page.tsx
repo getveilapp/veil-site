@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { RELEASES, changelog } from "@/lib/data";
-import { Container, PageHero } from "@/components/ui";
+import { Container, PageHero, WithFlags } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Changelog", description: "Every Veil release, newest first." };
 
@@ -22,9 +22,9 @@ export default function Changelog() {
             <li key={r.version} className="relative pb-16 pl-8 last:pb-0">
               <span className="absolute -left-[5px] top-2 size-2.5 rounded-full bg-accent-bright ring-4 ring-bg" />
               <p className="font-mono text-xs text-muted">v{r.version}</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight">{r.title}</h2>
+              <h2 className="mt-2 text-2xl font-medium tracking-tight">{r.title}</h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-muted marker:text-accent">
-                {r.items.map((i) => <li key={i}>{i}</li>)}
+                {r.items.map((i) => <li key={i}><WithFlags text={i} /></li>)}
               </ul>
             </li>
           ))}

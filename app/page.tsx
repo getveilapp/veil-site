@@ -16,6 +16,7 @@ import {
   Terminal,
   Wand2,
 } from "lucide-react";
+import { BeforeAfter } from "@/components/before-after";
 import { HeroDemo } from "@/components/hero-demo";
 import { Detectors } from "@/components/detectors";
 import { EditorDemo } from "@/components/editor-demo";
@@ -102,27 +103,23 @@ export default function Home() {
       </section>
 
       {/* WORKS WITH */}
-      <section className="border-y border-line py-10">
+      <section className="border-y border-line py-20">
         <Container>
-          <p className="text-center text-sm text-muted">
-            Paste safely into every app your team lives in
+          <p className="text-balance text-center text-sm leading-6 text-muted">
+            <span className="text-fg">Works anywhere you paste an image.</span>{" "}
+            {apps.join(", ")} and the rest.
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-lg font-semibold tracking-tight text-muted/70">
-            {apps.map((a) => (
-              <span key={a}>{a}</span>
-            ))}
-          </div>
         </Container>
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how" className="scroll-mt-20 py-28">
+      <section id="how" className="scroll-mt-20 py-32">
         <Container>
           <SectionHeading
             title="Zero new habits. Just take the screenshot."
             sub="Veil sits in your menu bar and watches for the screenshot shortcut. Clean captures pass straight through. Risky ones get stopped."
           />
-          <div className="mt-16 grid gap-4 md:grid-cols-3">
+          <ol className="mt-16 grid gap-10 rounded-xl border border-line bg-card p-7 md:grid-cols-3 md:gap-6 md:p-10">
             {[
               {
                 icon: Camera,
@@ -143,33 +140,35 @@ export default function Home() {
                 d: "Review the blacked-out boxes, hit Enter, and a redacted PNG is on your clipboard ready to paste.",
               },
             ].map((s, i) => (
-              <Reveal key={s.n} delay={i * 0.08}>
-                <div className="h-full rounded-xl border border-line bg-card p-7">
-                  <div className="flex items-center justify-between">
-                    <s.icon className="size-5 text-accent" />
-                    <span className="font-mono text-xs text-muted">{s.n}</span>
-                  </div>
-                  <h3 className="mt-10 text-xl font-medium">{s.t}</h3>
-                  <p className="mt-2 text-muted">{s.d}</p>
+              <li key={s.n}>
+                <div className="flex items-center gap-3">
+                  <s.icon className="size-5 text-accent" />
+                  <span className="font-mono text-xs text-muted">{s.n}</span>
+                  {i < 2 && <span aria-hidden className="h-px flex-1 bg-line" />}
                 </div>
-              </Reveal>
+                <h3 className="mt-6 text-xl font-medium">{s.t}</h3>
+                <p className="mt-2 text-muted">{s.d}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
 
       {/* FEATURES BENTO */}
       <section
         id="features"
-        className="scroll-mt-20 border-t border-line py-28"
+        className="scroll-mt-20 border-t border-line py-32"
       >
         <Container>
-          <SectionHeading title="Built like a security tool. Feels like a native app." />
+          <SectionHeading title="Catches it, boxes it, lets you check." />
           <div className="mt-16 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
+            <Reveal className="md:col-span-6">
+              <BeforeAfter />
+            </Reveal>
             <Reveal className="md:col-span-4">
               <div className="grid h-full gap-8 rounded-xl border border-line bg-card p-7 sm:grid-cols-2">
                 <div>
-                  <Wand2 className="size-5 text-accent" />
+                  <Wand2 className="size-5 text-muted" />
                   <h3 className="mt-6 text-xl font-medium">
                     An editor that opens only when it matters
                   </h3>
@@ -233,7 +232,7 @@ export default function Home() {
       {/* DETECTORS */}
       <section
         id="detectors"
-        className="scroll-mt-20 border-t border-line py-28"
+        className="scroll-mt-20 border-t border-line py-32"
       >
         <Container>
           <SectionHeading
@@ -247,7 +246,7 @@ export default function Home() {
       </section>
 
       {/* PRIVACY ARCHITECTURE */}
-      <section className="border-t border-line pt-28">
+      <section className="border-t border-line pt-32">
         <Container>
           <div className="text-[clamp(3rem,11vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
             <KineticText as="h2" text="Your pixels" />
@@ -255,7 +254,7 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <section className="pb-28 pt-16">
+      <section className="pb-32 pt-16">
         <Container className="grid gap-16 lg:grid-cols-2 lg:items-center">
           <p className="max-w-lg text-pretty text-lg text-muted">
             Most redaction tools upload your image to find what to hide, which
@@ -285,7 +284,7 @@ export default function Home() {
                 </li>
               ))}
               <li className="flex items-center justify-center gap-2 pt-2 text-xs text-muted">
-                <Lock className="size-3.5 text-accent" /> network calls during
+                <Lock className="size-3.5" /> network calls during
                 analysis: <span className="text-accent">0</span>
               </li>
             </ol>
@@ -295,15 +294,14 @@ export default function Home() {
 
       {/* METRICS */}
       <section className="border-t border-line">
-        <Container className="grid divide-line py-20 sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
+        <Container className="grid divide-line py-20 sm:grid-cols-3 sm:divide-x">
           {[
             ["1.00", "F1 on the synthetic held-out set"],
             ["0%", "false positives on the synthetic sets"],
             ["~0.2s", "to scan a typical capture"],
-            ["0", "bytes sent to any server"],
           ].map(([n, l]) => (
             <div key={l} className="px-6 py-6 text-center">
-              <p className="text-5xl font-semibold tracking-tight">{n}</p>
+              <p className="text-5xl font-medium tabular-nums tracking-tight">{n}</p>
               <p className="mt-2 text-sm text-muted">{l}</p>
             </div>
           ))}
@@ -318,10 +316,10 @@ export default function Home() {
       </section>
 
       {/* USE CASES */}
-      <section className="border-t border-line py-28">
+      <section className="border-t border-line py-32">
         <Container>
           <SectionHeading title="Anyone who has ever pasted something they shouldn't have." />
-          <div className="mt-16 grid gap-4 md:grid-cols-3">
+          <dl className="mt-16 divide-y divide-line border-y border-line">
             {[
               [
                 "Engineers",
@@ -335,75 +333,18 @@ export default function Home() {
                 "Finance & HR",
                 "Salaries, IBANs, SSNs and dates of birth stay out of Slack threads and slide decks.",
               ],
-            ].map(([t, d], i) => (
-              <Reveal key={t} delay={i * 0.08}>
-                <div className="h-full rounded-xl border border-line bg-card p-7">
-                  <h3 className="text-lg font-medium">{t}</h3>
-                  <p className="mt-3 text-muted">{d}</p>
-                </div>
-              </Reveal>
+            ].map(([t, d]) => (
+              <div key={t} className="grid gap-2 py-8 md:grid-cols-[1fr_2fr] md:gap-8">
+                <dt className="text-xl font-medium">{t}</dt>
+                <dd className="max-w-2xl text-lg text-muted">{d}</dd>
+              </div>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* OPEN SOURCE */}
-      <section id="open-source" className="scroll-mt-20 border-t border-line py-28">
-        <Container>
-          <SectionHeading
-            title="Open source, top to bottom."
-            sub="Veil is MIT licensed. Read the code, build it yourself, and help it catch more."
-          />
-          <div className="mt-16 grid gap-4 md:grid-cols-3">
-            <Reveal>
-              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
-                <Terminal className="size-5 text-accent" />
-                <h3 className="mt-6 text-xl font-medium">Build from source</h3>
-                <p className="mt-2 text-muted">
-                  Python 3.12 and Tesseract are all you need. The setup takes a few minutes.
-                </p>
-                <pre className="mt-6 whitespace-pre-wrap break-all rounded-lg bg-black px-4 py-3 font-mono text-xs leading-relaxed text-[#e4e2f3]">
-                  <code>{`git clone ${REPO}.git\ncd veil/app\npython app.py`}</code>
-                </pre>
-                <a href="/download#source" className="mt-auto pt-6 text-sm text-accent hover:underline">
-                  Full steps →
-                </a>
-              </div>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
-                <Bug className="size-5 text-accent" />
-                <h3 className="mt-6 text-xl font-medium">Report a miss</h3>
-                <p className="mt-2 text-muted">
-                  Missed detections and false alarms are the most useful reports. Open an issue with fake
-                  example text, never real secrets.
-                </p>
-                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
-                  <a href={ISSUES} className="text-accent hover:underline">Open an issue →</a>
-                  <a href={CONTRIBUTING} className="text-accent hover:underline">Contributing guide →</a>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
-                <ShieldAlert className="size-5 text-accent" />
-                <h3 className="mt-6 text-xl font-medium">Report a vulnerability</h3>
-                <p className="mt-2 text-muted">
-                  Found a way a screenshot could leak? Please don&apos;t open a public issue. Report it
-                  privately through GitHub instead.
-                </p>
-                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
-                  <a href={REPORT_VULN} className="text-accent hover:underline">Report privately →</a>
-                  <a href={SECURITY_POLICY} className="text-accent hover:underline">Security policy →</a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+          </dl>
         </Container>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-20 border-t border-line py-28">
+      <section id="faq" className="scroll-mt-20 border-t border-line py-20">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading title="Questions, answered." />
           <div className="divide-y divide-line border-y border-line">
@@ -422,13 +363,68 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* OPEN SOURCE */}
+      <section id="open-source" className="scroll-mt-20 border-t border-line py-32">
+        <Container>
+          <SectionHeading
+            title="Open source, top to bottom."
+            sub="Veil is MIT licensed. Read the code, build it yourself, and help it catch more."
+          />
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Reveal className="md:col-span-2">
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
+                <Terminal className="size-5 text-muted" />
+                <h3 className="mt-6 text-xl font-medium">Build from source</h3>
+                <p className="mt-2 text-muted">
+                  Python 3.12 and Tesseract are all you need. The setup takes a few minutes.
+                </p>
+                <pre className="mt-6 whitespace-pre-wrap break-all rounded bg-black px-4 py-3 font-mono text-xs leading-relaxed text-[#e4e2f3]">
+                  <code>{`git clone ${REPO}.git\ncd veil/app\npython app.py`}</code>
+                </pre>
+                <a href="/download#source" className="mt-auto pt-6 text-sm text-accent hover:underline">
+                  Full steps →
+                </a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
+                <Bug className="size-5 text-muted" />
+                <h3 className="mt-6 text-xl font-medium">Report a miss</h3>
+                <p className="mt-2 text-muted">
+                  Missed detections and false alarms are the most useful reports. Open an issue with fake
+                  example text, never real secrets.
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
+                  <a href={ISSUES} className="text-accent hover:underline">Open an issue →</a>
+                  <a href={CONTRIBUTING} className="text-accent hover:underline">Contributing guide →</a>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-7">
+                <ShieldAlert className="size-5 text-muted" />
+                <h3 className="mt-6 text-xl font-medium">Report a vulnerability</h3>
+                <p className="mt-2 text-muted">
+                  Found a way a screenshot could leak? Please don&apos;t open a public issue. Report it
+                  privately through GitHub instead.
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
+                  <a href={REPORT_VULN} className="text-accent hover:underline">Report privately →</a>
+                  <a href={SECURITY_POLICY} className="text-accent hover:underline">Security policy →</a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
       {/* CTA */}
-      <section id="get-veil" className="scroll-mt-20 px-5 pb-28">
-        <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-xl bg-[#18191f] px-8 py-24 text-center text-[#eceaf7] ring-1 ring-line">
+      <section id="get-veil" className="scroll-mt-20 px-5 pb-32">
+        <div className="dark relative isolate mx-auto max-w-6xl overflow-hidden rounded-xl bg-[#18191f] px-8 py-24 text-center text-[#eceaf7] ring-1 ring-line">
           <GlyphMatrix
             glyphs="█▓▒░■□▪01#*"
             cellSize={16}
-            color="#5359bb"
+            color="rgb(83 89 187 / 0.7)"
             fadeBottom={0}
             className="absolute inset-0 -z-10"
           />
@@ -446,10 +442,10 @@ export default function Home() {
             <Button href="/download">
               <HardDriveDownload className="size-4" /> Download
             </Button>
-            <Button href={REPO} variant="light">
+            <Button href={REPO} variant="ghost" className="border-white/25!">
               <Star className="size-4" /> Star on GitHub
             </Button>
-            <Button href={CONTRIBUTING} variant="light">
+            <Button href={CONTRIBUTING} variant="ghost" className="border-white/25!">
               <GitHubIcon /> Contribute
             </Button>
           </div>
@@ -469,8 +465,8 @@ function Feature({
   body: string;
 }) {
   return (
-    <div className="h-full rounded-xl border border-line bg-card p-7 transition hover:border-accent/40">
-      <Icon className="size-5 text-accent" />
+    <div className="h-full rounded-xl border border-line bg-card p-7 transition-colors hover:border-accent/40">
+      <Icon className="size-5 text-muted" />
       <h3 className="mt-6 text-xl font-medium">{title}</h3>
       <p className="mt-2 text-muted">{body}</p>
     </div>
