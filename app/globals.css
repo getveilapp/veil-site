@@ -45,7 +45,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: light;
 }
 html.dark {
@@ -80,9 +79,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flicker-in {
     animation: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
   *,
   *::before,
