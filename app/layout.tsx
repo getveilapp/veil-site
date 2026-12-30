@@ -8,7 +8,7 @@ const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://veil.app"),
+  metadataBase: new URL("https://getveil.vercel.app"),
   title: { default: "Veil: Screenshots that hide your secrets", template: "%s · Veil" },
   description:
     "Veil catches API keys, passwords, card numbers and personal data in your screenshots and blacks them out before you paste. Free, open source and 100% on-device.",

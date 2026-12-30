@@ -3,5 +3,5 @@ import type { MetadataRoute } from "next";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/download", "/security", "/roadmap", "/changelog"].map((p) => ({ url: `https://veil.app${p}` }));
+  return ["", "/download", "/security", "/roadmap", "/changelog", "/privacy"].map((p) => ({ url: `https://getveil.vercel.app${p}` }));
 }

@@ -6,7 +6,7 @@ import { CONTRIBUTING, ISSUES, LICENSE, REPO, REPORT_VULN } from "@/lib/data";
 const cols = [
   { title: "Product", links: [["Features", "/#features"], ["Detectors", "/#detectors"], ["Download", "/download"], ["Changelog", "/changelog"]] },
   { title: "Open source", links: [["GitHub", REPO], ["Contributing", CONTRIBUTING], ["Issues", ISSUES], ["Roadmap", "/roadmap"]] },
-  { title: "Trust", links: [["Security", "/security"], ["Report a vulnerability", REPORT_VULN], ["How it works", "/#how"], ["FAQ", "/#faq"]] },
+  { title: "Trust", links: [["Security", "/security"], ["Privacy", "/privacy"], ["Report a vulnerability", REPORT_VULN], ["How it works", "/#how"], ["FAQ", "/#faq"]] },
 ];
 
 export function Footer() {
