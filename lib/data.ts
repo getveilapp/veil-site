@@ -1,7 +1,7 @@
 // Facts below mirror the Veil repo (app/regex_detector.py, ner.py, classifier.py, README.md, CHANGELOG.md).
 
 export const VERSION = "0.3.0"; // keep in sync with app/version.py
-export const REPO = "https://github.com/kumarshaswat/veil";
+export const REPO = "https://github.com/getveilapp/veil";
 export const RELEASES = `${REPO}/releases/latest`;
 export const ISSUES = `${REPO}/issues`;
 export const CONTRIBUTING = `${REPO}/blob/main/CONTRIBUTING.md`;

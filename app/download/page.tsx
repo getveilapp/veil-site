@@ -12,7 +12,7 @@ const platforms = [
 
 const steps = [
   ["Install the OCR engine", "brew install tesseract", "Windows: the UB-Mannheim Tesseract installer. (The downloads above bundle it.)"],
-  ["Get the code", "git clone https://github.com/kumarshaswat/veil.git", "Then cd veil/app, make a Python 3.12 venv and run pip install -r requirements.txt."],
+  ["Get the code", "git clone https://github.com/getveilapp/veil.git", "Then cd veil/app, make a Python 3.12 venv and run pip install -r requirements.txt."],
   ["Add the language models", "python -m spacy download en_core_web_sm", "Run it again with en_core_web_md. Both run fully offline."],
   ["Start it", "python app.py", "The Veil icon appears in your menu bar or tray. On macOS, allow Input Monitoring when asked."],
   ["Take a screenshot", "⌘⌃⇧4", "On Windows, Win⇧S. Clean? A toast says so. Sensitive? The editor opens with everything blacked out."],
