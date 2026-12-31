@@ -33,7 +33,7 @@ export default function Download() {
               <p className="mt-4 font-mono text-xs text-muted">Screenshot to clipboard: <span className="text-fg">{p.shortcut}</span></p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <LatestDownload platform={p.id as "mac" | "windows"}><Button href={p.url}>Download {p.file}</Button></LatestDownload>
-                <Button href="#source" variant="ghost">Build from source</Button>
+                <Button href={`${REPO}/releases`} variant="ghost"><GitHubIcon className="size-4" /> All releases</Button>
               </div>
             </div>
           ))}
