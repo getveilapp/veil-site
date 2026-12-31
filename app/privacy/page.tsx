@@ -36,7 +36,10 @@ export default function Privacy() {
             <li><strong>Redacted copies</strong>, only if you turn on &ldquo;Keep a copy of redacted screenshots&rdquo; (saved to Pictures/Veil). Originals are never saved.</li>
             <li><strong>The clipboard:</strong> when you click Done, the redacted image replaces the original on your clipboard.</li>
           </ul>
-          <P>Nothing is written anywhere else, and Veil makes no network connections. Opening a link from the app (like &ldquo;View on GitHub&rdquo;) opens it in your browser.</P>
+          <P>Nothing is written anywhere else. Opening a link from the app (like &ldquo;View on GitHub&rdquo;) opens it in your browser.</P>
+
+          <H>The update check</H>
+          <P>Veil makes one kind of network connection: once a day it asks GitHub (api.github.com) for the list of Veil releases, to tell you when a new version is out. The request contains no screenshots, text, findings, settings or identifiers. Like any web request, it shows GitHub your IP address; GitHub&rsquo;s own privacy policy covers that. Veil never downloads or installs anything itself: &ldquo;Download now&rdquo; opens the release page in your browser. Turn it off in Settings → &ldquo;Check for updates&rdquo;.</P>
 
           <H>What Veil shares</H>
           <P>Nothing. Screenshots, their text and findings never leave your computer. The model is bundled in the app and is never downloaded while the app runs.</P>

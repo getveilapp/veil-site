@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Apple, Monitor, ShieldCheck, Terminal } from "lucide-react";
 import { Button, Container, GitHubIcon, PageHero } from "@/components/ui";
-import { CONTRIBUTING, RELEASES, REPO, VERSION } from "@/lib/data";
+import { CONTRIBUTING, MAC_DMG, REPO, VERSION, WIN_EXE } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Download", description: "Get Veil for macOS and Windows. Free and open source, no account required." };
 
 const platforms = [
-  { icon: Apple, name: "macOS", req: "macOS 15 Sequoia or later · Apple silicon", file: ".dmg", shortcut: "⌘⌃⇧4 copies a screenshot" },
-  { icon: Monitor, name: "Windows", req: "Windows 10 & 11 · x64", file: "-setup.exe", shortcut: "Win⇧S or Print Screen" },
+  { icon: Apple, name: "macOS", req: "macOS 15 Sequoia or later · Apple silicon", file: ".dmg", url: MAC_DMG, shortcut: "⌘⌃⇧4 copies a screenshot" },
+  { icon: Monitor, name: "Windows", req: "Windows 10 & 11 · x64", file: "-setup.exe", url: WIN_EXE, shortcut: "Win⇧S or Print Screen" },
 ];
 
 const steps = [
@@ -31,7 +31,7 @@ export default function Download() {
               <p className="mt-1 text-sm text-muted">v{VERSION} · {p.req}</p>
               <p className="mt-4 font-mono text-xs text-muted">Screenshot to clipboard: <span className="text-fg">{p.shortcut}</span></p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button href={RELEASES}>Download {p.file}</Button>
+                <Button href={p.url}>Download {p.file}</Button>
                 <Button href="#source" variant="ghost">Build from source</Button>
               </div>
             </div>

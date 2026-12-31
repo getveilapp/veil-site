@@ -3,6 +3,8 @@
 export const VERSION = "0.3.0"; // keep in sync with app/version.py
 export const REPO = "https://github.com/getveilapp/veil";
 export const RELEASES = `${REPO}/releases/latest`;
+export const MAC_DMG = `${REPO}/releases/download/v${VERSION}/Veil-${VERSION}-macos-arm64.dmg`;
+export const WIN_EXE = `${REPO}/releases/download/v${VERSION}-windows/Veil-${VERSION}-windows-x64-setup.exe`;
 export const ISSUES = `${REPO}/issues`;
 export const CONTRIBUTING = `${REPO}/blob/main/CONTRIBUTING.md`;
 export const SECURITY_POLICY = `${REPO}/blob/main/SECURITY.md`;
